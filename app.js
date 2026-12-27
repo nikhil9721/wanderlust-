@@ -69,10 +69,9 @@ const sessionOptions={
 };
 
 
-// Basic route
-// app.get("/", (req, res) => {
-//   res.send("Hi, I am root");
-// });
+app.get("/", (req, res) => {
+  res.redirect("/listings");
+});
 
 
 app.use(session(sessionOptions));
@@ -94,14 +93,7 @@ app.use((req,res,next)=>{
   
 });
 
-// app.get("/demouser",async(req,res)=>{
-//   let fakeUser = new User({
-//     email:"student1@gmail.com",
-//     username:"delta-student",
-//   });
-//  let  registeredUser=await User.register(fakeUser,"helloWorld");
-//   res.send(registeredUser);
-// });
+
 app.use("/listings",listingsRouter);
 app.use("/listings/:id/reviews",reviewsRouter);
 app.use("/",userRouter);
@@ -109,18 +101,6 @@ app.use("/",userRouter);
 
 
 
-// app.get("/testlisting",async(req,res)=>{
-//   let samplelisting= new Listing({
-//     title: "my new car",
-//     description:"my dream car is a bmw m5",
-//   price:1200, 
-//     location:"new delhi , burari",
-//     country:"india"
-//   });
-//    await samplelisting.save();
-//   console.log("sample was saved");
-//   res.send("successfully");
-// });
 
 app.all(/(.*)/,(req,res, next) => {
   next(new expressError(404,"page not found!"));
@@ -129,7 +109,7 @@ app.all(/(.*)/,(req,res, next) => {
 app.use((err,req,res,next)=>{
   let{statusCode=500,message="something went wrong"}=err;
   res.render("error.ejs",{message});
-  // res.status(statusCode).send(message);
+
 });
 
 // Server
