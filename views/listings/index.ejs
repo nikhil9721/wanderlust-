@@ -1,0 +1,137 @@
+<% layout("/layouts/boilerplate") %>
+<!--<%= success %>-->
+<style>
+  .filter{
+    text-align: center;
+    margin-right: 2rem;
+    margin-top: 1.5rem;
+    opacity: 0.7;
+    
+  }
+  .filter:hover{
+    opacity:1;
+    cursor: pointer;
+  }
+  #filters{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .tax-info{
+    display: none;
+  }
+  .tax-toggel{
+    border: 1px solid black;
+    border-radius: 1rem;
+    height:3.5rem;
+    padding: 1rem;
+    margin-left: 7.5rem;
+    display:flex;
+    align-items:center;
+  }
+</style>
+  <!--<h3> all listing</h3>-->
+<div id="filters">
+  <!-- Tranding-->
+  <div class="filter">
+   <div> <i class="fa-solid fa-fire"></i></div>
+    <p>Tranding</p>
+  </div> 
+  <!--Rooms-->
+   <div class="filter">
+   <div> <i class="fa-solid fa-bed"></i>
+   </div>
+    <p>rooms</p>
+  </div> 
+  <!--iconic city-->
+  <div class="filter">
+   <div> <i class="fa-solid fa-mountain-city"></i>
+   </div>
+    <p>iconic city</p>
+  </div> 
+  <!--mountain-->
+  <div class="filter">
+   <div> <i class="fa-solid fa-mountain"></i>
+   </div>
+    <p>Mountain</p>
+  </div> 
+  <!--castle-->
+  <div class="filter">
+   <div> <i class="fa-brands fa-fort-awesome"></i>
+   </div>
+    <p>castel</p>
+  </div> 
+  <!--pool-->
+  <div class="filter">
+   <div> <i class="fa-brands fa-fort-awesome"></i>
+   </div>
+    <p>Amazing pools</p>
+  </div> 
+
+  <!--farms-->
+  <div class="filter">
+   <div> <i class="fa-solid fa-tractor"></i>
+   </div>
+    <p>farms</p>
+  </div> 
+  <!--castle-->
+  <div class="filter">
+   <div> <i class="fa-solid fa-campground"></i>
+   </div>
+    <p>camping</p>
+  </div> 
+  <!--pool-->
+  <div class="filter">
+   <div> <i class="fa-solid fa-igloo"></i>
+   </div>
+    <p>Artic</p>
+  </div> 
+  <div class="tax-toggel">
+  <div class="form-field form-check-reverse">
+  <div class="switch">
+    <input type="checkbox" value="" id="switchMdLabel" role="switch" switch>
+  </div>
+  <label for="switchMdLabel">Disple taxs</label>
+</div>
+    
+  </div >
+  
+</div>
+
+<!--  <form method="GET" action="/listings/new">
+  <button>create new listing </button>
+</form>-->
+<div class="row mt-3 row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+<% for(let listing of allListings){ %>
+<div class="card cols  listing-card" style="width: 18rem;">
+<a href="/listings/<%=listing._id %>" class="listing-link">
+  <div class="card-body">
+    <img  class="card-img-top"src="<%= listing.image.url %>" class="card-img" alt="listing_img"
+    style="height: 18rem;">
+    <h5 class="mt-2 mb-0"><%=listing.title %></h5>
+    <p class="card-text fg-2">
+   &#8377;<%= listing.price != null ? listing.price.toLocaleString("en-IN") : "Price not available" %> /night
+  </p>
+  <i class="tax-info">+18% GST</i >
+    <small class="fg-3">Last updated 3 mins ago</small>
+  </div>
+  </a>
+</div>
+
+<%}%>
+</div>
+  <script>
+    let priceswich=document.getElementById("switchMdLabel");
+    priceswich.addEventListener("click",()=>{
+      let taxInfo= document.getElementsByClassName("tax-info");
+      for(info of taxInfo){
+        if (info.style.display !="inline") {
+          info.style.display="inline";
+        }else{
+          info.style.display="none";
+        }
+        
+      }
+    });
+  </script>
+
